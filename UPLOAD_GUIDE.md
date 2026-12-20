@@ -17,14 +17,14 @@
 cd <本目录路径>
 # 生成 GitHub Personal Access Token（classic，勾选 repo）：
 # github.com → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token
-bash 一键推送_GitHub.command
+bash push_to_github.command
 ```
 
 运行脚本后，提示输入 Token 时粘贴即可（输入时不显示字符属正常）。Token 不会保存到任何文件。
 
 ## 三、日常更新（代码有改动后）
 
-把改动同步到本目录后，双击 `一键推送_GitHub.command`，脚本会自动提交并推送。
+把改动同步到本目录后，双击 `push_to_github.command`，脚本会自动提交并推送。
 
 ## 四、同步到阿里云云效
 
