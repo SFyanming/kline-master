@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>📊</text></svg>">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>K线大师 · 使用说明</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --red: #a80f26; --red-deep: #9c3030; --gold: #9c6500;
+    --ink: #1b2230; --muted: #666666; --line: #ecd9dc;
+    --bg: #f2f4f8; --card: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+         background: var(--bg); color: var(--ink); line-height: 1.75;
+         -webkit-text-size-adjust: 100%; }
+  .hero { background: linear-gradient(135deg, #a80f26, #7c0a1c); color: #fff;
+          padding: 34px 20px 26px; text-align: center; }
+  .hero h1 { font-size: 24px; letter-spacing: 1px; }
+  .hero p { font-size: 13.5px; opacity: .92; margin-top: 8px; }
+  .hero .btn { display: inline-block; margin-top: 16px; background: #fff; color: var(--red);
+               font-weight: 700; font-size: 14.5px; padding: 10px 26px; border-radius: 24px;
+               text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  nav { position: sticky; top: 0; z-index: 50; background: var(--red);
+        display: flex; gap: 4px; overflow-x: auto; padding: 10px 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.12); -webkit-overflow-scrolling: touch; }
+  nav a { color: #fff; text-decoration: none; font-size: 13px; font-weight: 600;
+          white-space: nowrap; padding: 6px 11px; border-radius: 18px;
+          background: rgba(255,255,255,.12); }
+  nav a:active { background: rgba(255,255,255,.28); }
+  main { max-width: 720px; margin: 18px auto 40px; padding: 0 14px; }
+  section { background: var(--card); border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(20,30,60,.08);
+            padding: 20px 18px; margin-bottom: 16px; scroll-margin-top: 56px; }
+  h2 { font-size: 17.5px; color: var(--red); margin-bottom: 10px; }
+  h3 { font-size: 15px; margin: 16px 0 6px; padding-left: 9px;
+       border-left: 4px solid var(--red); }
+  p { font-size: 14.5px; margin-bottom: 8px; }
+  ul { padding-left: 20px; margin-bottom: 8px; }
+  li { font-size: 14.5px; margin-bottom: 5px; }
+  .warn li { color: var(--red-deep); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #e3e7ef; padding: 8px 9px; text-align: left; vertical-align: top; }
+  th { background: #fdf1f3; color: var(--red); white-space: nowrap; }
+  td b { color: var(--red); }
+  .tip { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .err { font-size: 13.5px; color: var(--red-deep); font-weight: 600; }
+  a.link { color: var(--red); font-weight: 700; word-break: break-all; }
+  .faq p { margin-bottom: 10px; }
+  .faq b { color: var(--red); }
+  footer { text-align: center; font-size: 12px; color: #888; padding: 6px 14px 30px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>K线大师 · 使用说明</h1>
+  <p>输入一只股票 · 几秒钟出一份带 K 线图的易懂分析报告</p>
+  <a class="btn" href="https://key.yanming.site/kline/">▶ 打开 K线大师</a>
+</div>
+
+<nav>
+  <a href="#s1">一、这是什么</a>
+  <a href="#s2">二、怎么打开</a>
+  <a href="#s3">三、三步上手</a>
+  <a href="#s4">四、报告讲什么</a>
+  <a href="#s5">五、重要提醒</a>
+  <a href="#s6">六、常见问题</a>
+</nav>
+
+<main>
+
+<section id="s1">
+  <h2>一、这是什么工具</h2>
+  <p>一句话说清：<b>K线大师（实时行情版）</b>是一款免费 A股看盘助手。你输入一只股票，它自动拉取公开行情、算好全套技术指标，生成一份带 K线图的易懂分析报告。零费用、零密钥、手机电脑都能用。</p>
+</section>
+
+<section id="s2">
+  <h2>二、怎么打开</h2>
+  <p>入口链接（手机 / 电脑浏览器直接打开，不用下载 App）：</p>
+  <p><a class="link" href="https://key.yanming.site/kline/">https://key.yanming.site/kline/</a></p>
+  <p class="tip">小贴士：链接建议收藏至微信，随时点开即用。</p>
+</section>
+
+<section id="s3">
+  <h2>三、三步上手</h2>
+  <ul>
+    <li><b>第 1 步</b>：在输入框填股票——6 位代码、带前缀（sh·sz·bj）、中文名称都行。</li>
+    <li><b>第 2 步</b>：点「开始分析」按钮。</li>
+    <li><b>第 3 步</b>：等几秒，页面弹出一份完整报告（含 K线图）。</li>
+  </ul>
+  <p class="err">出错怎么办：若提示「分析失败」，刷新页面重来一次，或换用 6 位代码再试。</p>
+</section>
+
+<section id="s4">
+  <h2>四、报告讲什么</h2>
+  <p>一份报告共 <b>5 张卡片</b>，按这个顺序排：先给总评，再看基础信息与趋势技术面，然后是占最大篇幅的「③ 均线体系深度分析」（内部分五个方向），最后附题材热度。结论与操作建议已并入深度分析的「五、关键价位表」里。</p>
+
+  <h3>⚡ 开篇：技术面质地总评（先看这里）</h3>
+  <p>打开报告<b>先看到一句话结论，再往下才是各模块</b>。这张卡把技术面拆成四个维度打分：</p>
+  <table>
+    <tr><th>维度</th><th>看什么</th></tr>
+    <tr><td>趋势结构</td><td>均线怎么排队、价格站在 60 日线上方还是下方</td></tr>
+    <tr><td>动能强弱</td><td>MACD / RSI / KDJ 三套指标合起来的力气</td></tr>
+    <tr><td>量价配合</td><td>放量还是缩量、大阳还是大阴</td></tr>
+    <tr><td>位置形态</td><td>在近 20 日区间的高中低 + W底 / M头等形态</td></tr>
+  </table>
+  <p>四维加权算出一个 <b>质地分（0–100）</b>和等级（红=强势/偏强，金=中性，绿=偏弱/弱势），配一句话定调、三句话速读（📈趋势 / ⚡动能 / 🎯操作，每句落到具体价位），以及 ✅优势、⚠️风险 标签各最多 4 条。分数越红越值得多看两眼，越绿越要管住手。</p>
+
+  <h3>① 基础信息检索</h3>
+  <p>一张卡看清这只票：代码、名称、实时价与涨跌幅、近 20 日价格区间；再摆基本面——总市值多大、市盈率高低、靠什么赚钱（主营业务）、属于哪个行业。一眼看清「这公司干啥的、盘子多大」。</p>
+
+  <h3>② 趋势与结构 · 技术指标</h3>
+  <p>趋势判断：现在是上升、下降还是震荡；给出支撑位（跌到这附近容易有人买）和压力位（涨到这附近容易有人卖），并说明依据。技术指标：MACD（金叉 / 死叉）、RSI（超买超卖）、KDJ、成交量状态；附一张日 K线图，红涨绿跌、带成交量柱。</p>
+
+  <h3>③ 均线体系深度分析（报告主体，内分五个方向）</h3>
+  <p>这是报告里篇幅最大、最值钱的部分，全由真实 K线计算，一张大卡里按五个方向展开：</p>
+  <table>
+    <tr><th>方向</th><th>讲什么</th></tr>
+    <tr><td><b>一、走势结构还原</b><br>先看懂它从哪来</td><td>用时间线逐段还原近 120 日走势：冲高高点点 → 最大回撤 → 横盘段（天数 / 区间 / 量能萎缩程度）→ 当前段；最后给结构判定——是「深跌+横盘+放量突破＝低位启动（龙抬头雏形）」，还是「横盘不足＝下跌途中反抽」，机器自己分，不硬凑买点</td></tr>
+    <tr><td><b>二、量价配合分析</b><br>量在说什么</td><td>近 3 日逐日摆数字：成交量、量能倍数（对比 20 日均量）、换手率；两日换手合计过大自动弹 🚨 分歧警示；并给出动能衰竭的具体量能阈值</td></tr>
+    <tr><td><b>三、多空力量对比</b></td><td>利多 / 利空双清单各最多 5 条、每条带真实数字；结论给力量比例（如 6:4）加一句胜负手——优势集中在哪、后半场盯什么</td></tr>
+    <tr><td><b>四、操作策略 · 分情景</b><br>（最重要的部分）</td><td>总策略一句狠话（乖离过大会直说「不追高，等回踩」）；空仓者 / 持仓者（按低位筹码与追高筹码分开说）/ 激进型 / 稳健型四类做法；再给「继续涨 / 横盘 / 跌破支撑」三种情景预案表，每格落到具体价位和动作</td></tr>
+    <tr><td><b>五、关键价位表</b><br>（含结论与操作建议）</td><td>按「天花板 → 地板」固定排序：终极压力 → 压力②① → 当前价 → 第一支撑 → ⭐生死线 → 止损线 → 理想买点；每行说明「为什么这个位置重要」，⭐ 只标一条生死线，跌破必须先出来。价位表后面附「结论与操作建议」（看多/看空/观望方向、动能评分、核心理由、短期中期看法、参考买卖点）——<b>这部分只是指标引擎的参考，若与上方均线体系观点冲突，以均线分析为主</b></td></tr>
+  </table>
+
+  <h3>④ 题材实时热度（增值附录）</h3>
+  <p>告诉你这只票属于什么赛道（行业），该行业今天涨还是跌、强不强；并列出全市场题材实时热度榜 TOP8（涨跌幅、板块成交额、领涨股），帮你判断「资金在炒什么」。</p>
+</section>
+
+<section id="s5">
+  <h2>五、重要提醒（必读）</h2>
+  <ul class="warn">
+    <li>本工具是学习辅助，不是买卖指令，不荐股。</li>
+    <li>行情源异常或数据延迟时，结论准确性会下降。</li>
+    <li><b>以上内容为AI生成的公开数据整理，仅供参考，不构成任何投资建议。股市有风险，投资决策请自行判断，或咨询持牌证券投资咨询机构。</b></li>
+  </ul>
+</section>
+
+<section id="s6" class="faq">
+  <h2>六、常见问题 FAQ</h2>
+  <p><b>Q1：中文名搜不到怎么办？</b>　直接用 6 位代码最稳。</p>
+  <p><b>Q2：点分析后提示失败？</b>　刷新页面重试，或换代码再试；个别冷门票数据缺失也会失败。</p>
+  <p><b>Q3：报告里的「买入点 / 卖出点」能直接跟吗？</b>　那是技术参考位，不是操作指令，请结合自身情况。</p>
+  <p><b>Q4：深度篇的「生死线」是什么？</b>　离现价最近的那条关键均线（20 日或 60 日线）。收复它才算修复，跌破它就该先出来。若现价已跌到线下方，报告会如实标注「现价已失守」。</p>
+  <p><b>Q5：支持港股 / 美股吗？</b>　当前仅支持 A股（沪 / 深 / 北交所）。</p>
+  <p><b>Q6：要钱吗？要密钥吗？</b>　免费、零密钥，打开链接即用。</p>
+</section>
+
+</main>
+
+<footer>K线大师（实时行情版）· 仅供学习，不构成投资建议</footer>
+
+</body>
+</html>

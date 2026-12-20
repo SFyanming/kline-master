@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>📊</text></svg>">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>K线大师 · 实时行情版</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f2f4f8; color: #1b2230; min-height: 100%;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 14px 12px 30px;
+}
+.wrap { width: 100%; max-width: 480px; }
+
+/* 品牌头（红底金字） */
+.brand {
+  background: linear-gradient(135deg, #c8102e 0%, #940f24 100%);
+  border-radius: 16px; padding: 18px 16px; text-align: center; color: #fff;
+  box-shadow: 0 6px 18px rgba(200,16,46,.22); margin-bottom: 12px;
+}
+.brand .logo { font-size: 24px; line-height: 1; }
+.brand h1 { font-size: 20px; font-weight: 800; letter-spacing: 1px; margin-top: 6px; color: #fff; }
+.brand p { font-size: 12.5px; color: rgba(255,255,255,.92); margin-top: 5px; }
+
+.card {
+  background: #fff; border: 1px solid #e5e9f0; border-radius: 16px;
+  padding: 16px; box-shadow: 0 1px 3px rgba(16,24,40,.05);
+}
+.card label { font-size: 14px; font-weight: 700; color: #3b4657; display: block; margin-bottom: 8px; }
+.inputrow { display: flex; gap: 8px; }
+#symbol {
+  flex: 1; min-width: 0; font-size: 16px; padding: 13px 14px;
+  border-radius: 12px; border: 1.5px solid #d7dde7;
+  background: #fafbfd; color: #1b2230; outline: none;
+}
+#symbol::placeholder { color: #9aa4b2; }
+#symbol:focus { border-color: #c8102e; background: #fff; box-shadow: 0 0 0 3px rgba(200,16,46,.10); }
+#go {
+  flex: 0 0 auto; padding: 0 22px; font-size: 16px; font-weight: 800;
+  border: none; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(135deg, #e23b3b, #c8102e); color: #fff;
+  box-shadow: 0 4px 12px rgba(200,16,46,.28);
+}
+#go:active { transform: scale(.96); }
+#go:disabled { opacity: .5; }
+/* 示例个股快捷标签已移除 */
+.tip { font-size: 12px; color: #7b8595; margin-top: 12px; line-height: 1.65; text-align: center; }
+
+#loading {
+  display: none; text-align: center; padding: 30px 0; color: #a80f26;
+  font-size: 14px; font-weight: 600;
+}
+.spinner {
+  width: 34px; height: 34px; margin: 0 auto 12px;
+  border: 3px solid #f0d3d8; border-top-color: #c8102e;
+  border-radius: 50%; animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#report { margin-top: 16px; border-radius: 14px; overflow: hidden; display: none; }
+#report iframe { width: 100%; min-height: 100vh; border: 0; background: #f2f4f8; display: block; }
+#err {
+  display: none; margin-top: 14px; padding: 12px; border-radius: 12px;
+  background: #fff5f6; border: 1px solid #f6ccd3; border-left: 4px solid #c8102e;
+  color: #8c1622; font-size: 13.5px; line-height: 1.7;
+}
+.foot { margin-top: 22px; text-align: center; font-size: 11.5px; color: #8b95a1; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">📊</div>
+    <h1>K线大师</h1>
+    <p>输入代码或名称，秒出 6 模块分析报告</p>
+  </div>
+
+  <div class="card">
+    <label>输入股票代码或名称</label>
+    <div class="inputrow">
+      <input id="symbol" type="text" inputmode="text" autocomplete="off"
+             placeholder="输入 6 位代码或中文名称" />
+      <button id="go">分析</button>
+    </div>
+    <div class="tip">支持 6 位代码（自动识别沪/深/京）<br>或中文名称模糊搜索 · 数据来自公开实时行情接口<br><a href="guide" style="color:#a80f26;font-weight:600;text-decoration:underline;">📄 使用说明（报告怎么读）</a></div>
+  </div>
+
+  <div id="loading">
+    <div class="spinner"></div>
+    正在拉取行情并生成分析，请稍候…
+  </div>
+
+  <div id="err"></div>
+
+  <div id="report">
+    <iframe id="repframe" sandbox="allow-scripts allow-same-origin allow-top-navigation"></iframe>
+  </div>
+
+  <div class="foot">报告由指标规则引擎生成，仅供学习参考，不构成投资建议</div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+// 自适应部署子路径：页面在 /kline/ 下时优先请求 /kline/analyze；
+// 若部署在根目录则用 /analyze。逐个候选尝试，任一成功即用。
+const API_CANDIDATES = (function () {
+  const base = location.pathname.replace(/[^/]*$/, ""); // "/kline/" 或 "/"
+  const out = [];
+  [base + "analyze", "/kline/analyze", "/analyze"].forEach(function (u) {
+    if (out.indexOf(u) === -1) out.push(u);
+  });
+  return out;
+})();
+
+async function callAnalyze(sym) {
+  for (const url of API_CANDIDATES) {
+    let r;
+    try {
+      r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbol: sym })
+      });
+    } catch (e) { continue; }
+    if (r.ok) return await r.text();
+    if (r.status === 404) continue;   // 该路径未部署，换下一个候选
+    // 其他状态码：优先展示后端给的业务提示（如"代码无效"）
+    let msg = null;
+    try { const j = JSON.parse(await r.text()); msg = j.detail || j.error; } catch (e) {}
+    if (msg && msg !== "not found") throw new Error(msg);
+  }
+  throw new Error("服务暂时不可用，请稍后重试");
+}
+
+async function run(sym) {
+  sym = (sym || $("symbol").value).trim();
+  if (!sym) { showErr("请输入股票代码或名称"); return; }
+  $("err").style.display = "none";
+  $("report").style.display = "none";
+  $("loading").style.display = "block";
+  $("go").disabled = true;
+  try {
+    const html = await callAnalyze(sym);
+    $("repframe").srcdoc = html;
+    $("report").style.display = "block";
+    $("report").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    showErr(e.message || "网络异常，请稍后重试");
+  } finally {
+    $("loading").style.display = "none";
+    $("go").disabled = false;
+  }
+}
+function showErr(m) {
+  $("err").textContent = "⚠️ " + m;
+  $("err").style.display = "block";
+  $("loading").style.display = "none";
+  $("go").disabled = false;
+}
+$("go").addEventListener("click", () => run());
+$("symbol").addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
+</script>
+</body>
+</html>
