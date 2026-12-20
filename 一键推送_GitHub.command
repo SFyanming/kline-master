@@ -7,7 +7,7 @@
 # ===== 生成时需替换的配置 =====
 OWNER="SFYanming"
 REPO="kline-master"
-REPO_DIR="/Applications/WorkBuddy.app/Contents/Resources/app.asar.unpacked/cli/vendor/sandbox-center-runtime-kit/zsh-macos/bin"
+REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 cd "$REPO_DIR" || { echo "找不到仓库目录：$REPO_DIR"; read -r -p "按回车关闭…"; exit 1; }
 
